@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alif Zaiqa | Fusion of Flavours</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #0f3b21;
+            --gold: #cba052;
+            --parchment: #f4ebd8;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--green);
+            color: var(--parchment);
+            font-family: 'Lora', serif;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            text-align: center;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold);
+        }
+
+        /* Navbar */
+        header {
+            background-color: rgba(15, 59, 33, 0.95);
+            padding: 10px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .nav-logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+
+        .circular-logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 10px rgba(203, 160, 82, 0.5);
+            background-color: var(--parchment);
+        }
+
+        .nav-title {
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        /* Hero Section */
+        .hero { padding: 120px 20px 50px 20px; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 0px; }
+        .hero .cursive { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 2.2rem; 
+            color: var(--gold); 
+            margin-top: -5px;
+        }
+
+        .truck-img {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            border: 4px solid var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            margin: 25px auto;
+            display: block;
+        }
+
+        .location-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: var(--parchment);
+        }
+
+        /* IMAGE FLIP MENU CSS */
+        .menu-section {
+            padding: 50px 15px;
+            background-color: var(--parchment);
+            color: var(--green);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            border-top: 5px solid var(--gold);
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .menu-section h2 { color: var(--green); font-size: 2.2rem; margin-bottom: 5px; }
+        .instruction { font-style: italic; color: #555; margin-bottom: 25px; font-weight: bold; font-size: 0.9rem; }
+
+        .flip-container {
+            perspective: 1500px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            width: 100%;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-container.flipped .flip-card { transform: rotateY(180deg); }
+
+        .front {
+            width: 100%;
+            position: relative;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border: 4px solid var(--gold);
+            z-index: 2;
+        }
+
+        .back {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border: 4px solid var(--gold);
+            transform: rotateY(180deg);
+        }
+
+        .front img, .back img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+
+        /* COMBOS SECTION CSS */
+        .combos-section {
+            padding: 50px 20px;
+            margin-top: 20px;
+        }
+
+        .combos-img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            border: 4px solid var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            margin: 20px auto;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #05140b;
+            padding: 40px 20px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .insta-btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--green);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .insta-btn:hover {
+            background-color: var(--parchment);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="nav-logo-container">
+            <img src="logo.png" alt="Alif Zaiqa Logo" class="circular-logo">
+            <h2 class="nav-title">ALIF ZAIQA</h2>
+        </a>
+    </header>
+
+    <section class="hero">
+        <h1 class="brand-font">ALIF ZAIQA</h1>
+        <p class="cursive">Fusion of flavours</p>
+        
+        <img src="truck.png" alt="Alif Zaiqa Food Truck" class="truck-img">
+        
+        <div class="location-text">
+            <strong>📍 Find us at:</strong> Near Masjid Al Aqsa<br>
+            (Seven Tombs Road)<br>
+            <strong>⏳ 6:00 PM — 2:00 AM</strong>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="brand-font">OUR MENU</h2>
+        <p class="instruction">👇 TAP THE MENU TO FLIP IT 👇</p>
+        
+        <div class="flip-container" id="flipper" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card">
+                <div class="front">
+                    <img src="menu-front.png" alt="Green Menu Front">
+                </div>
+                <div class="back">
+                    <img src="menu-back.png" alt="Beige Menu Back">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="combos-section">
+        <h2 class="brand-font">SIGNATURE COMBOS</h2>
+        <img src="combos.png" alt="Signature Combos" class="combos-img">
+    </section>
+
+    <footer>
+        <img src="logo.png" alt="Alif Zaiqa Logo" class="circular-logo" style="width: 70px; height: 70px; margin-bottom: 15px;">
+        <h2 class="brand-font">ALIF ZAIQA</h2>
+        <p>Crafted with love, served with joy.</p>
+        <br>
+        <a href="https://www.instagram.com/alifzaiqafoodtrucks" class="insta-btn" target="_blank">
+            📸 Follow @AlifZaiqaFoodTrucks
+        </a>
+    </footer>
+
+</body>
+</html>
